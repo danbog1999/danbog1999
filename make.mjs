@@ -11,7 +11,7 @@ const answer = await fetch('https://api.github.com/graphql', {
   body: JSON.stringify({ query: `{ user(login: "${USER}") { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount contributionLevel } } } } } }` }),
 })
 const calendar = (await answer.json()).data.user.contributionsCollection.contributionCalendar
-const today = new Date().toISOString().slice(0, 10)
+const today = new Date().toLocaleDateString('sv', { timeZone: 'Europe/Belgrade' }) // 2026-12-25
 const days = calendar.weeks.flatMap((w) => w.contributionDays).filter((d) => d.date < today).slice(-5) // today is not over yet
 const name = (date, how) => new Date(date + 'T12:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', ...how })
 
